@@ -164,8 +164,6 @@ export default function Profile() {
           email: user.email,
         },
       });
-      // double alerts
-      alert(t("profile.updateSuccess") || "User details updated successfully!");
     } finally {
       hide();
     }
@@ -207,8 +205,6 @@ export default function Profile() {
           new_password: newPassword,
         },
       });
-      // double alerts
-      alert(t("profile.passwordUpdated") || "Password updated successfully!");
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
@@ -239,6 +235,7 @@ export default function Profile() {
                 {t("profile.firstName")} *
               </label>
               <input
+                  id="firstNameInput"
                   type="text"
                   value={user.firstName}
                   onChange={(e) => {
@@ -259,6 +256,7 @@ export default function Profile() {
                 {t("profile.lastName")} *
               </label>
               <input
+                  id="lastNameInput"
                   type="text"
                   value={user.lastName}
                   onChange={(e) => setUser({...user, lastName: e.target.value})}
@@ -277,6 +275,7 @@ export default function Profile() {
             <div className="flex flex-col">
               <label className="mb-1 font-medium">{t("profile.email")} *</label>
               <input
+                  id="emailInput"
                   type="email"
                   value={user.email}
                   onChange={(e) => setUser({...user, email: e.target.value})}
@@ -290,6 +289,7 @@ export default function Profile() {
 
           {/* SAVE BUTTON */}
           <button
+              id="saveProfileBtn"
               onClick={handleUpdateDetails}
               className="w-full mt-8 py-3 bg-mallorca-purple text-white rounded-md hover:bg-mallorca-purple-dark"
           >
@@ -311,6 +311,7 @@ export default function Profile() {
               {t("profile.currentPassword")} *
             </label>
             <input
+                id="currentPasswordInput"
                 type="password"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
@@ -329,6 +330,7 @@ export default function Profile() {
                 {t("profile.newPassword")}
               </label>
               <input
+                  id="newPasswordInput"
                   type="password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
@@ -346,6 +348,7 @@ export default function Profile() {
                 {t("profile.confirmPassword")}
               </label>
               <input
+                  id="confirmPasswordInput"
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
@@ -360,6 +363,7 @@ export default function Profile() {
           </div>
 
           <button
+              id="changePasswordBtn"
               onClick={handleChangePassword}
               className="w-full mt-8 py-3 bg-mallorca-purple text-white rounded-md hover:bg-mallorca-purple-dark"
           >

@@ -26,7 +26,6 @@ const DeleteProfile = () => {
     },
     mutation: {
       onSuccess: (_data, _variables) => {
-        alert(t("deleteProfile.alerts.success"));
         auth?.signOut();
       },
       onError: (error: DeleteUserMutationError) => {
@@ -92,6 +91,7 @@ const DeleteProfile = () => {
 
           <div className="flex justify-center gap-4">
             <button
+                id="cancelDeleteProfileBtn"
                 className="px-6 py-2 bg-mallorca-purple text-white rounded-md hover:bg-mallorca-purple-dark"
                 onClick={handleCancel}
                 disabled={isLoading}
@@ -100,6 +100,7 @@ const DeleteProfile = () => {
             </button>
 
             <button
+                id="confirmDeleteProfileBtn"
                 className="px-6 py-2 bg-red-600 text-white rounded-md hover:bg-red-500"
                 onClick={handleDelete}
                 disabled={isLoading}
