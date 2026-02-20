@@ -1,5 +1,10 @@
-# Software Project Legerski
+# License Application Service for Mallorca
 
+## Introduction
+This project is an university project, as part of the Master Software Technology program at **Hochschule für Technik** in Stuttgart, Germany.
+It has been introduced by Viktor Legerski, in the context of _Software Project_ lecture.
+
+## Structure
 The root directory contains all CI/CD configuration, documentation and global project settings.
 
 All source code and project configurations are located in the respective directories.
